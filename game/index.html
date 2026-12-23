@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbo Sprocket GP — Sunset Cove Kart Racing</title>
+<meta name="description" content="An original top-down kart racer: eight karts, three laps of Sunset Cove Circuit, item crates, drifting, boost pads and a sandy shortcut. Keyboard and mouse, runs offline.">
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(120% 120% at 50% 0%, #274b73 0%, #12263f 55%, #0a1626 100%);
+  }
+  body { display: grid; place-items: center; }
+  #game {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    display: block;
+    touch-action: none;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Turbo Sprocket GP: drive with W A S D or arrow keys, drift with Shift, use items with E, and finish three laps of Sunset Cove Circuit first"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
